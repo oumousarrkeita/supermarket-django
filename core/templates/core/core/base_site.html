@@ -1,0 +1,23 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block branding %}
+  {{ block.super }}
+{% endblock %}
+
+{% block nav-global %}
+  <div style="display:flex; align-items:center; gap:10px; padding-right:10px;">
+    <a href="{% url 'core:dashboard' %}"
+       style="
+         background:#ffc220;
+         color:#1f2937;
+         padding:6px 10px;
+         border-radius:8px;
+         font-weight:600;
+         text-decoration:none;
+       ">
+      ⬅ Retour au Dashboard
+    </a>
+  </div>
+  {{ block.super }}
+{% endblock %}

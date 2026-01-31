@@ -1,0 +1,27 @@
+{% extends "core/base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Ventes</h1>
+  <a class="btn btn-primary" href="{% url 'core:sale_create' %}"> Nouvelle vente</a>
+</div>
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead><tr><th>ID</th><th>Date</th><th>Client</th><th>Total</th></tr></thead>
+      <tbody>
+        {% for s in sales %}
+          <tr>
+            <td>#{{ s.id }}</td>
+            <td>{{ s.created_at }}</td>
+            <td>{{ s.customer_name|default:"—" }}</td>
+            <td>{{ s.total }} FCFA</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="4" class="text-center text-muted py-4">Aucune vente.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

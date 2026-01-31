@@ -1,0 +1,80 @@
+{% extends "core/base.html" %}
+{% block content %}
+
+<h1 class="section-title">Dashboard</h1>
+
+<div class="row g-4 mb-4">
+
+  <!-- KPI: Products -->
+  <div class="col-md-3">
+    <div class="card shadow-sm p-3">
+      <div class="text-muted">Produits</div>
+      <div class="kpi-value">{{ products_count }}</div>
+    </div>
+  </div>
+
+  <!-- KPI: Low stock -->
+  <div class="col-md-3">
+    <div class="card shadow-sm p-3">
+      <div class="text-muted">Produits en stock faible</div>
+      <div class="kpi-value text-danger">{{ low_stock|length }}</div>
+    </div>
+  </div>
+
+  <!-- KPI: Placeholder -->
+  <div class="col-md-3">
+    <div class="card shadow-sm p-3">
+      <div class="text-muted">Ventes aujourd’hui</div>
+      <div class="kpi-value text-muted">—</div>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card shadow-sm p-3">
+      <div class="text-muted">Chiffre d’affaires</div>
+      <div class="kpi-value text-muted">—</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="row g-4">
+
+  <!-- Low stock list -->
+  <div class="col-md-8">
+    <div class="card shadow-sm p-4">
+      <h5 class="card-title mb-3">⚠️ Stock faible</h5>
+
+      {% if low_stock %}
+        <ul class="list-group list-group-flush">
+          {% for p in low_stock %}
+            <li class="list-group-item d-flex justify-content-between">
+              <span>{{ p.name }} ({{ p.sku }})</span>
+              <span class="badge bg-danger">{{ p.stock_qty }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <div class="alert alert-success mb-0">
+          Aucun produit en stock faible ✅
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Quick actions -->
+  <div class="col-md-4">
+    <div class="card shadow-sm p-4">
+      <h5 class="card-title mb-3">Actions rapides</h5>
+
+      <div class="d-grid gap-2">
+        <a href="{% url 'core:product_list' %}" class="btn btn-outline-primary">Voir produits</a>
+        <a href="{% url 'core:sale_create' %}" class="btn btn-outline-primary">Nouvelle vente</a>
+        <a href="{% url 'core:movement_list' %}" class="btn btn-outline-primary">Mouvements de stock</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

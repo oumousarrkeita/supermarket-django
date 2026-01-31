@@ -1,0 +1,57 @@
+{% extends "core/base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-3">
+  <div>
+    <h1 class="h3 mb-1">{{ product.name }}</h1>
+    <div class="text-muted">SKU: {{ product.sku }}</div>
+  </div>
+
+  <a class="btn btn-outline-primary" href="{% url 'core:create_movement' product.id %}">
+    ➕ Mouvement (IN/OUT)
+  </a>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="text-muted">Prix</div>
+        <div class="fs-4 fw-bold">{{ product.price }} FCFA</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="text-muted">Stock</div>
+        <div class="fs-4 fw-bold">
+          {% if product.stock_qty <= product.low_stock_threshold %}
+            <span class="text-danger">{{ product.stock_qty }}</span>
+          {% else %}
+            <span class="text-success">{{ product.stock_qty }}</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h5 class="card-title mb-3">Historique des mouvements</h5>
+    {% if movements %}
+      <ul class="list-group">
+        {% for m in movements %}
+          <li class="list-group-item d-flex justify-content-between">
+            <span>{{ m.created_at }} — <b>{{ m.get_type_display }}</b> qty {{ m.qty }}</span>
+            <span class="text-muted">{{ m.note }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="text-muted">Aucun mouvement.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

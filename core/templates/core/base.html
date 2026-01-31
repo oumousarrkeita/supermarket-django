@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Supermarket Management</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #f5f7fa;
+      color: #1f2937;
+    }
+
+    .navbar {
+      background-color: #004f9f;
+    }
+
+    .navbar-brand,
+    .nav-link {
+      color: white !important;
+      font-weight: 500;
+    }
+
+    .nav-link:hover {
+      text-decoration: underline;
+    }
+
+    .card {
+      border: none;
+      border-radius: 12px;
+    }
+
+    .kpi-value {
+      font-size: 2.2rem;
+      font-weight: 700;
+    }
+
+    .section-title {
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'core:dashboard' %}">
+      🛒 <span>Supermarket</span>
+    </a>
+
+    <div class="navbar-nav ms-auto gap-3">
+      <a class="nav-link" href="{% url 'core:dashboard' %}">Dashboard</a>
+      <a class="nav-link" href="{% url 'core:product_list' %}">Produits</a>
+      <a class="nav-link" href="{% url 'core:sale_list' %}">Ventes</a>
+      <a class="nav-link" href="{% url 'core:movement_list' %}">Stock</a>
+      <a class="nav-link" href="/admin/">Admin</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container-fluid px-4 py-4">
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }} shadow-sm">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+
+<!-- CHAT BUTTON -->
+<button
+  type="button"
+  class="btn btn-warning shadow-lg"
+  style="position: fixed; bottom: 20px; right: 20px; z-index: 1055; border-radius: 999px;"
+  data-bs-toggle="offcanvas"
+  data-bs-target="#chatPanel"
+  aria-controls="chatPanel"
+>
+  💬 Chat
+</button>
+
+<!-- CHAT PANEL -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="chatPanel">
+  <div class="offcanvas-header" style="background:#004f9f;">
+    <h5 class="offcanvas-title text-white">Assistant (CrewAI)</h5>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+  </div>
+
+  <div class="offcanvas-body d-flex flex-column" style="background:#f5f7fa;">
+    <div id="chatMessages" class="flex-grow-1 mb-2" style="overflow-y:auto;"></div>
+
+    <form id="chatForm" class="d-flex gap-2">
+      <input id="chatInput" class="form-control" placeholder="Ex: stock RIZ25" autocomplete="off" />
+      <button type="submit" class="btn btn-primary">Envoyer</button>
+    </form>
+
+    <small class="text-muted mt-2">
+      Mode: CrewAI (local)
+    </small>
+  </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- CHAT SCRIPT -->
+<script>
+  const chatForm = document.getElementById("chatForm");
+  const chatInput = document.getElementById("chatInput");
+  const chatMessages = document.getElementById("chatMessages");
+
+  function bubble(text, me=false) {
+    const div = document.createElement("div");
+    div.className = "mb-2 d-flex " + (me ? "justify-content-end" : "justify-content-start");
+
+    const b = document.createElement("div");
+    b.style.maxWidth = "85%";
+    b.style.padding = "8px 12px";
+    b.style.borderRadius = "12px";
+    b.style.background = me ? "#ffc220" : "#ffffff";
+    b.style.boxShadow = "0 1px 3px rgba(0,0,0,.1)";
+    b.textContent = text;
+
+    div.appendChild(b);
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  chatForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const msg = chatInput.value.trim();
+    if (!msg) return;
+
+    chatInput.value = "";
+    bubble(msg, true);
+
+    const res = await fetch("/api/chat/", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({message: msg})
+    });
+
+    const data = await res.json();
+    bubble(data.reply || "Erreur.");
+  });
+</script>
+
+</body>
+</html>

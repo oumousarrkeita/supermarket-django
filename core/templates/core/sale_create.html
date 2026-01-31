@@ -1,0 +1,36 @@
+{% extends "core/base.html" %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h1 class="h4 mb-3">Nouvelle vente</h1>
+
+    <form method="post" class="row g-3">
+      {% csrf_token %}
+
+      <div class="col-md-6">
+        <label class="form-label">Client (optionnel)</label>
+        <input class="form-control" name="customer_name" placeholder="Ex: Mamadou" />
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label">SKU produit</label>
+        <input class="form-control" name="sku" placeholder="Ex: RIZ25" required />
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label">Quantité</label>
+        <input class="form-control" type="number" name="qty" min="1" required />
+      </div>
+
+      <div class="col-12">
+        <button class="btn btn-primary" type="submit">Enregistrer</button>
+        <a class="btn btn-link" href="{% url 'core:sale_list' %}">Annuler</a>
+      </div>
+    </form>
+
+    <div class="text-muted mt-3">
+      Astuce: utilise le SKU (code produit) pour enregistrer vite.
+    </div>
+  </div>
+</div>
+{% endblock %}

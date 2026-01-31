@@ -1,0 +1,19 @@
+{% extends "core/base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">Fournisseurs</h1>
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table mb-0">
+      <thead><tr><th>Nom</th><th>Téléphone</th><th>Adresse</th></tr></thead>
+      <tbody>
+        {% for s in suppliers %}
+          <tr><td>{{ s.name }}</td><td>{{ s.phone }}</td><td>{{ s.address }}</td></tr>
+        {% empty %}
+          <tr><td colspan="3" class="text-center text-muted py-4">Aucun fournisseur.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
